@@ -1,0 +1,23 @@
+ColorSpace "srgb"
+Sampler "sobol" "integer pixelsamples" [256] "integer seed" [101]
+Integrator "volpath"
+Film "spectral"
+    "string filename" "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V1_flat_white_patch/000001.exr"
+    "integer xresolution" [1280]
+    "integer yresolution" [720]
+    "integer nbuckets" [31]
+    "float lambdamin" [395]
+    "float lambdamax" [705]
+    "bool savefp16" [false]
+LookAt 0 1.2 4  0 0 0  0 1 0
+Camera "perspective" "float fov" [35]
+WorldBegin
+
+LightSource "infinite" "spectrum L" "../../assets/spectra/flat_unit_illuminant.spd"
+
+AttributeBegin
+  Material "diffuse" "spectrum reflectance" "../../assets/spectra/flat_white_reflectance.spd"
+  Shape "bilinearmesh"
+      "point3 P" [ -1 0 -1   1 0 -1   -1 0 1   1 0 1 ]
+      "point2 uv" [ 0 0   1 0   0 1   1 1 ]
+AttributeEnd

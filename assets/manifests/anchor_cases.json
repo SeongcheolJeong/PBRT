@@ -1,0 +1,89 @@
+{
+  "generated_by": "tools/build_anchor_pipeline.py",
+  "cases": {
+    "V1": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V1_flat_white_patch.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V1_flat_white_patch/000001.exr",
+      "source_manifest_paths": [],
+      "source_curve_paths": [
+        "generated:flat_unit_illuminant",
+        "generated:flat_white_reflectance"
+      ],
+      "scenario_id": "synthetic_flat_calibration",
+      "camera_profile_ref": null
+    },
+    "V2": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V2_narrow_band_emitter.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V2_narrow_band_emitter/000001.exr",
+      "source_manifest_paths": [],
+      "source_curve_paths": [
+        "generated:narrowband_550nm_emission"
+      ],
+      "scenario_id": "synthetic_narrowband_emitter",
+      "camera_profile_ref": null
+    },
+    "V3": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V3_road_asphalt_dry_clear_noon.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V3_road_asphalt_dry_clear_noon/000001.exr",
+      "source_manifest_paths": [
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_dry.asset_manifest.json"
+      ],
+      "source_curve_paths": [
+        "canonical/spectra/illuminant_am1_5_global_tilt.npz",
+        "mat_asphalt_dry_reflectance"
+      ],
+      "scenario_id": "scenario_clear_noon",
+      "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json"
+    },
+    "V4": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V4_road_asphalt_wet_wet_dusk.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V4_road_asphalt_wet_wet_dusk/000001.exr",
+      "source_manifest_paths": [
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_wet.asset_manifest.json"
+      ],
+      "source_curve_paths": [
+        "canonical/spectra/illuminant_wet_dusk_mix.npz",
+        "mat_asphalt_wet_reflectance"
+      ],
+      "scenario_id": "scenario_wet_dusk",
+      "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json"
+    },
+    "V5": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V5_sign_stop_clear_noon.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V5_sign_stop_clear_noon/000001.exr",
+      "source_manifest_paths": [
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_dry.asset_manifest.json",
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/sign_stop.asset_manifest.json"
+      ],
+      "source_curve_paths": [
+        "canonical/spectra/illuminant_am1_5_global_tilt.npz",
+        "mat_asphalt_dry_reflectance",
+        "mat_sign_white_reflectance",
+        "mat_sign_stop_red_reflectance",
+        "mat_metal_galvanized_reflectance"
+      ],
+      "scenario_id": "scenario_clear_noon",
+      "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json"
+    },
+    "V6": {
+      "scene_path": "/Users/seongcheoljeong/Documents/PBRT/scenes/anchors/V6_signal_vehicle_red_urban_night.pbrt",
+      "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V6_signal_vehicle_red_urban_night/000001.exr",
+      "source_manifest_paths": [
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_dry.asset_manifest.json",
+        "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/signal_vehicle_vertical_3_aspect.asset_manifest.json"
+      ],
+      "source_curve_paths": [
+        "canonical/spectra/illuminant_urban_night_mix.npz",
+        "canonical/spectra/spd_signal_red_vendor_ref.npz",
+        "mat_sign_black_reflectance",
+        "mat_glass_lens_transmittance",
+        "mat_glass_lens_transmittance",
+        "mat_metal_galvanized_reflectance",
+        "mat_asphalt_dry_reflectance"
+      ],
+      "scenario_id": "scenario_urban_night",
+      "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json",
+      "active_state": "active_red"
+    }
+  }
+}

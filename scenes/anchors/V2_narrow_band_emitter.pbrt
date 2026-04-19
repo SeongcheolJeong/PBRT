@@ -1,0 +1,21 @@
+ColorSpace "srgb"
+Sampler "sobol" "integer pixelsamples" [256] "integer seed" [102]
+Integrator "volpath"
+Film "spectral"
+    "string filename" "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V2_narrow_band_emitter/000001.exr"
+    "integer xresolution" [1280]
+    "integer yresolution" [720]
+    "integer nbuckets" [31]
+    "float lambdamin" [395]
+    "float lambdamax" [705]
+    "bool savefp16" [false]
+LookAt 0 0.5 4  0 0.5 0  0 1 0
+Camera "perspective" "float fov" [30]
+WorldBegin
+
+AttributeBegin
+  AreaLightSource "diffuse" "spectrum L" "../../assets/spectra/narrowband_550nm_emission.spd" "bool twosided" true
+  Shape "bilinearmesh"
+      "point3 P" [ -0.5 0 -0.5   0.5 0 -0.5   -0.5 1 0.5   0.5 1 0.5 ]
+      "point2 uv" [ 0 0   1 0   0 1   1 1 ]
+AttributeEnd

@@ -1,0 +1,711 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4cd1296..d2dba64 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -22,6 +22,8 @@ option (PBRT_DBG_LOGGING "Enable (very verbose!) debug logging" OFF)
+ option (PBRT_NVTX "Insert NVTX annotations for NVIDIA Profiling and Debugging Tools" OFF)
+ option (PBRT_NVML "Use NVML for GPU performance measurement" OFF)
+ option (PBRT_USE_PREGENERATED_RGB_TO_SPECTRUM_TABLES "Use pregenerated rgbspectrum_*.cpp files rather than running rgb2spec_opt to generate them at build time" OFF)
++set (PBRT_NSPECTRUMSAMPLES "4" CACHE STRING "Number of spectral wavelengths sampled per path vertex.")
++set_property (CACHE PBRT_NSPECTRUMSAMPLES PROPERTY STRINGS "4" "8")
+ set (PBRT_OPTIX_PATH $ENV{PBRT_OPTIX_PATH} CACHE PATH "Path to OptiX SDK")
+ set (PBRT_GPU_SHADER_MODEL "" CACHE STRING "")
+ 
+@@ -97,6 +99,7 @@ endif ()
+ if (PBRT_DBG_LOGGING)
+   list (APPEND PBRT_DEFINITIONS "PBRT_DBG_LOGGING")
+ endif ()
++list (APPEND PBRT_DEFINITIONS "PBRT_NSPECTRUMSAMPLES=${PBRT_NSPECTRUMSAMPLES}")
+ 
+ #######################################
+ ## ext
+@@ -658,6 +661,7 @@ SET (PBRT_UTIL_SOURCE
+   src/pbrt/util/string.cpp
+   src/pbrt/util/transform.cpp
+   src/pbrt/util/vecmath.cpp
++  src/pbrt/util/zarr_writer.cpp
+ )
+ 
+ SET (PBRT_UTIL_SOURCE_HEADERS
+@@ -701,7 +705,8 @@ SET (PBRT_UTIL_SOURCE_HEADERS
+   src/pbrt/util/taggedptr.h
+   src/pbrt/util/transform.h
+   src/pbrt/util/vecmath.h
+-  )
++  src/pbrt/util/zarr_writer.h
++)
+ 
+ if (PBRT_CUDA_ENABLED)
+   set (PBRT_GPU_SOURCE
+diff --git a/src/pbrt/base/film.h b/src/pbrt/base/film.h
+index 129ba73..82beb63 100644
+--- a/src/pbrt/base/film.h
++++ b/src/pbrt/base/film.h
+@@ -19,10 +19,11 @@ class VisibleSurface;
+ class RGBFilm;
+ class GBufferFilm;
+ class SpectralFilm;
++class SpectralGBufferFilm;
+ class PixelSensor;
+ 
+ // Film Definition
+-class Film : public TaggedPointer<RGBFilm, GBufferFilm, SpectralFilm> {
++class Film : public TaggedPointer<RGBFilm, GBufferFilm, SpectralFilm, SpectralGBufferFilm> {
+   public:
+     // Film Interface
+     PBRT_CPU_GPU inline void AddSample(Point2i pFilm, SampledSpectrum L,
+diff --git a/src/pbrt/film.cpp b/src/pbrt/film.cpp
+index b4be46d..8a8d23f 100644
+--- a/src/pbrt/film.cpp
++++ b/src/pbrt/film.cpp
+@@ -28,12 +28,37 @@
+ #include <pbrt/util/spectrum.h>
+ #include <pbrt/util/stats.h>
+ #include <pbrt/util/transform.h>
++#include <pbrt/util/zarr_writer.h>
+ 
+ #include <algorithm>
+ #include <cstring>
+ 
+ namespace pbrt {
+ 
++namespace {
++
++std::vector<Float> SpectralBucketCenters(Float lambdaMin, Float lambdaMax, int nBuckets) {
++    std::vector<Float> centers;
++    centers.reserve(nBuckets);
++    for (int i = 0; i < nBuckets; ++i)
++        centers.push_back(Lerp((i + 0.5f) / nBuckets, lambdaMin, lambdaMax));
++    return centers;
++}
++
++std::vector<std::string> SpectralBucketChannelNames(Float lambdaMin, Float lambdaMax,
++                                                    int nBuckets) {
++    std::vector<std::string> channels;
++    channels.reserve(nBuckets);
++    for (Float center : SpectralBucketCenters(lambdaMin, lambdaMax, nBuckets)) {
++        std::string lambda = StringPrintf("%.3fnm", center);
++        std::replace(lambda.begin(), lambda.end(), '.', ',');
++        channels.push_back("S0." + lambda);
++    }
++    return channels;
++}
++
++}  // namespace
++
+ PBRT_CPU_GPU void Film::AddSplat(Point2f p, SampledSpectrum v, const SampledWavelengths &lambda) {
+     auto splat = [&](auto ptr) { return ptr->AddSplat(p, v, lambda); };
+     return Dispatch(splat);
+@@ -848,7 +873,8 @@ GBufferFilm *GBufferFilm::Create(const ParameterDictionary &parameters,
+ // SpectralFilm Method Definitions
+ SpectralFilm::SpectralFilm(FilmBaseParameters p, Float lambdaMin, Float lambdaMax,
+                            int nBuckets, const RGBColorSpace *colorSpace,
+-                           Float maxComponentValue, bool writeFP16, Allocator alloc)
++                           Float maxComponentValue, bool writeFP16, bool writeZarr,
++                           std::string zarrFilename, Allocator alloc)
+     : FilmBase(p),
+       colorSpace(colorSpace),
+       lambdaMin(lambdaMin),
+@@ -856,6 +882,8 @@ SpectralFilm::SpectralFilm(FilmBaseParameters p, Float lambdaMin, Float lambdaMa
+       nBuckets(nBuckets),
+       maxComponentValue(maxComponentValue),
+       writeFP16(writeFP16),
++      writeZarr(writeZarr),
++      zarrFilename(zarrFilename),
+       pixels(p.pixelBounds, alloc) {
+     // Compute _outputRGBFromSensorRGB_ matrix
+     outputRGBFromSensorRGB = colorSpace->RGBFromXYZ * sensor->XYZFromSensorRGB;
+@@ -956,6 +984,18 @@ void SpectralFilm::WriteImage(ImageMetadata metadata, Float splatScale) {
+     Image image = GetImage(&metadata, splatScale);
+     LOG_VERBOSE("Writing image %s with bounds %s", filename, pixelBounds);
+     image.Write(filename, metadata);
++    if (writeZarr) {
++        SpectralZarrParameters zarrParameters;
++        zarrParameters.filename = zarrFilename;
++        zarrParameters.sourceImageFilename = filename;
++        zarrParameters.filmType = "spectral";
++        zarrParameters.spectralChannelNames =
++            SpectralBucketChannelNames(lambdaMin, lambdaMax, nBuckets);
++        zarrParameters.bucketCentersNm =
++            SpectralBucketCenters(lambdaMin, lambdaMax, nBuckets);
++        if (!WriteSpectralZarr(image, metadata, zarrParameters))
++            Warning("%s: native spectral Zarr write failed.", zarrFilename);
++    }
+ }
+ 
+ Image SpectralFilm::GetImage(ImageMetadata *metadata, Float splatScale) {
+@@ -1029,9 +1069,10 @@ Image SpectralFilm::GetImage(ImageMetadata *metadata, Float splatScale) {
+ 
+ std::string SpectralFilm::ToString() const {
+     return StringPrintf("[ SpectralFilm %s lambdaMin: %f lambdaMax: %f nBuckets: %d "
+-                        "writeFP16: %s maxComponentValue: %f ]",
++                        "writeFP16: %s writeZarr: %s zarrFilename: %s "
++                        "maxComponentValue: %f ]",
+                         BaseToString(), lambdaMin, lambdaMax, nBuckets, writeFP16,
+-                        maxComponentValue);
++                        writeZarr, zarrFilename, maxComponentValue);
+ }
+ 
+ SpectralFilm *SpectralFilm::Create(const ParameterDictionary &parameters,
+@@ -1042,10 +1083,19 @@ SpectralFilm *SpectralFilm::Create(const ParameterDictionary &parameters,
+         PixelSensor::Create(parameters, colorSpace, exposureTime, loc, alloc);
+     FilmBaseParameters filmBaseParameters(parameters, filter, sensor, loc);
+     bool writeFP16 = parameters.GetOneBool("savefp16", true);
++    bool writeZarr = parameters.GetOneBool("writezarr", false);
++    std::string zarrFilename = parameters.GetOneString("zarrfilename", "");
++    if (!zarrFilename.empty())
++        writeZarr = true;
++    if (writeZarr && zarrFilename.empty())
++        zarrFilename = RemoveExtension(filmBaseParameters.filename) + ".zarr";
+ 
+     if (!HasExtension(filmBaseParameters.filename, "exr"))
+         ErrorExit(loc, "%s: EXR is the only output format supported by the SpectralFilm.",
+                   filmBaseParameters.filename);
++    if (writeZarr && !HasExtension(zarrFilename, "zarr"))
++        ErrorExit(loc, "%s: native Zarr output paths must end in .zarr.",
++                  zarrFilename);
+ 
+     int nBuckets = parameters.GetOneInt("nbuckets", 16);
+     Float lambdaMin = parameters.GetOneFloat("lambdamin", Lambda_min);
+@@ -1061,7 +1111,310 @@ SpectralFilm *SpectralFilm::Create(const ParameterDictionary &parameters,
+ 
+     return alloc.new_object<SpectralFilm>(filmBaseParameters, lambdaMin, lambdaMax,
+                                           nBuckets, colorSpace, maxComponentValue,
+-                                          writeFP16, alloc);
++                                          writeFP16, writeZarr, zarrFilename, alloc);
++}
++
++// SpectralGBufferFilm Method Definitions
++SpectralGBufferFilm::SpectralGBufferFilm(FilmBaseParameters p,
++                                         const AnimatedTransform &outputFromRender,
++                                         bool applyInverse, Float lambdaMin,
++                                         Float lambdaMax, int nBuckets,
++                                         const RGBColorSpace *colorSpace,
++                                         Float maxComponentValue, bool writeFP16,
++                                         bool writeZarr, std::string zarrFilename,
++                                         Allocator alloc)
++    : FilmBase(p),
++      outputFromRender(outputFromRender),
++      applyInverse(applyInverse),
++      pixels(pixelBounds, alloc),
++      colorSpace(colorSpace),
++      lambdaMin(lambdaMin),
++      lambdaMax(lambdaMax),
++      nBuckets(nBuckets),
++      maxComponentValue(maxComponentValue),
++      writeFP16(writeFP16),
++      writeZarr(writeZarr),
++      zarrFilename(zarrFilename) {
++    outputRGBFromSensorRGB = colorSpace->RGBFromXYZ * sensor->XYZFromSensorRGB;
++    filterIntegral = filter.Integral();
++    CHECK(!pixelBounds.IsEmpty());
++    filmPixelMemory +=
++        pixelBounds.Area() * (sizeof(Pixel) + 3 * nBuckets * sizeof(double));
++
++    int nPixels = pixelBounds.Area();
++    double *bucketWeightBuffer = alloc.allocate_object<double>(2 * nBuckets * nPixels);
++    std::memset(bucketWeightBuffer, 0, 2 * nBuckets * nPixels * sizeof(double));
++    AtomicDouble *splatBuffer = alloc.allocate_object<AtomicDouble>(nBuckets * nPixels);
++    std::memset(splatBuffer, 0, nBuckets * nPixels * sizeof(double));
++
++    for (Point2i pPixel : pixelBounds) {
++        Pixel &pixel = pixels[pPixel];
++        pixel.bucketSums = bucketWeightBuffer;
++        bucketWeightBuffer += nBuckets;
++        pixel.weightSums = bucketWeightBuffer;
++        bucketWeightBuffer += nBuckets;
++        pixel.bucketSplats = splatBuffer;
++        splatBuffer += nBuckets;
++    }
++}
++
++PBRT_CPU_GPU RGB SpectralGBufferFilm::GetPixelRGB(Point2i p, Float splatScale) const {
++    const Pixel &pixel = pixels[p];
++    RGB rgb(pixel.rgbSum[0], pixel.rgbSum[1], pixel.rgbSum[2]);
++    Float weightSum = pixel.rgbWeightSum;
++    if (weightSum != 0)
++        rgb /= weightSum;
++    for (int c = 0; c < 3; ++c)
++        rgb[c] += splatScale * pixel.rgbSplat[c] / filterIntegral;
++    return outputRGBFromSensorRGB * rgb;
++}
++
++PBRT_CPU_GPU void SpectralGBufferFilm::AddSplat(Point2f p, SampledSpectrum L,
++                                                const SampledWavelengths &lambda) {
++    CHECK(!L.HasNaNs());
++
++    RGB rgb = sensor->ToSensorRGB(L, lambda);
++    Float m = std::max({rgb.r, rgb.g, rgb.b});
++    if (m > maxComponentValue)
++        rgb *= maxComponentValue / m;
++
++    Float lm = L.MaxComponentValue();
++    if (lm > maxComponentValue)
++        L *= maxComponentValue / lm;
++    L = SafeDiv(L, lambda.PDF()) / NSpectrumSamples;
++
++    Point2f pDiscrete = p + Vector2f(0.5, 0.5);
++    Vector2f radius = filter.Radius();
++    Bounds2i splatBounds(Point2i(Floor(pDiscrete - radius)),
++                         Point2i(Floor(pDiscrete + radius)) + Vector2i(1, 1));
++    splatBounds = Intersect(splatBounds, pixelBounds);
++
++    for (Point2i pi : splatBounds) {
++        Float wt = filter.Evaluate(Point2f(p - pi - Vector2f(0.5, 0.5)));
++        if (wt != 0) {
++            Pixel &pixel = pixels[pi];
++            for (int i = 0; i < 3; ++i)
++                pixel.rgbSplat[i].Add(wt * rgb[i]);
++            for (int i = 0; i < NSpectrumSamples; ++i) {
++                int b = LambdaToBucket(lambda[i]);
++                pixel.bucketSplats[b].Add(wt * L[i]);
++            }
++        }
++    }
++}
++
++void SpectralGBufferFilm::WriteImage(ImageMetadata metadata, Float splatScale) {
++    Image image = GetImage(&metadata, splatScale);
++    LOG_VERBOSE("Writing image %s with bounds %s", filename, pixelBounds);
++    image.Write(filename, metadata);
++    if (writeZarr) {
++        SpectralZarrParameters zarrParameters;
++        zarrParameters.filename = zarrFilename;
++        zarrParameters.sourceImageFilename = filename;
++        zarrParameters.filmType = "spectralgbuffer";
++        zarrParameters.spectralChannelNames =
++            SpectralBucketChannelNames(lambdaMin, lambdaMax, nBuckets);
++        zarrParameters.bucketCentersNm =
++            SpectralBucketCenters(lambdaMin, lambdaMax, nBuckets);
++        if (!WriteSpectralZarr(image, metadata, zarrParameters))
++            Warning("%s: native spectral Zarr write failed.", zarrFilename);
++    }
++}
++
++Image SpectralGBufferFilm::GetImage(ImageMetadata *metadata, Float splatScale) {
++    LOG_VERBOSE("Computing final weighted pixel values");
++    PixelFormat format = writeFP16 ? PixelFormat::Half : PixelFormat::Float;
++
++    std::vector<std::string> imageChannels{{"R", "G", "B"}};
++    for (int i = 0; i < nBuckets; ++i) {
++        std::string lambda =
++            StringPrintf("%.3fnm", Lerp((i + 0.5f) / nBuckets, lambdaMin, lambdaMax));
++        std::replace(lambda.begin(), lambda.end(), '.', ',');
++        imageChannels.push_back("S0." + lambda);
++    }
++    imageChannels.insert(imageChannels.end(),
++                         {"Albedo.R",
++                          "Albedo.G",
++                          "Albedo.B",
++                          "P.X",
++                          "P.Y",
++                          "P.Z",
++                          "dzdx",
++                          "dzdy",
++                          "N.X",
++                          "N.Y",
++                          "N.Z",
++                          "Ns.X",
++                          "Ns.Y",
++                          "Ns.Z",
++                          "u",
++                          "v",
++                          "Variance.R",
++                          "Variance.G",
++                          "Variance.B",
++                          "RelativeVariance.R",
++                          "RelativeVariance.G",
++                          "RelativeVariance.B"});
++    Image image(format, Point2i(pixelBounds.Diagonal()), imageChannels);
++
++    ImageChannelDesc rgbDesc = image.GetChannelDesc({"R", "G", "B"});
++    ImageChannelDesc pDesc = image.GetChannelDesc({"P.X", "P.Y", "P.Z"});
++    ImageChannelDesc dzDesc = image.GetChannelDesc({"dzdx", "dzdy"});
++    ImageChannelDesc nDesc = image.GetChannelDesc({"N.X", "N.Y", "N.Z"});
++    ImageChannelDesc nsDesc = image.GetChannelDesc({"Ns.X", "Ns.Y", "Ns.Z"});
++    ImageChannelDesc uvDesc = image.GetChannelDesc({"u", "v"});
++    ImageChannelDesc albedoRgbDesc =
++        image.GetChannelDesc({"Albedo.R", "Albedo.G", "Albedo.B"});
++    ImageChannelDesc varianceDesc =
++        image.GetChannelDesc({"Variance.R", "Variance.G", "Variance.B"});
++    ImageChannelDesc relVarianceDesc = image.GetChannelDesc(
++        {"RelativeVariance.R", "RelativeVariance.G", "RelativeVariance.B"});
++
++    std::atomic<int> nClamped{0};
++    ParallelFor2D(pixelBounds, [&](Point2i p) {
++        Pixel &pixel = pixels[p];
++        RGB rgb = GetPixelRGB(p, splatScale);
++        RGB albedoRgb(pixel.rgbAlbedoSum[0], pixel.rgbAlbedoSum[1],
++                      pixel.rgbAlbedoSum[2]);
++
++        Float weightSum = pixel.rgbWeightSum, gBufferWeightSum = pixel.gBufferWeightSum;
++        Point3f pt = pixel.pSum;
++        Point2f uv = pixel.uvSum;
++        Float dzdx = pixel.dzdxSum, dzdy = pixel.dzdySum;
++        if (weightSum != 0) {
++            albedoRgb /= weightSum;
++        }
++        if (gBufferWeightSum != 0) {
++            pt /= gBufferWeightSum;
++            uv /= gBufferWeightSum;
++            dzdx /= gBufferWeightSum;
++            dzdy /= gBufferWeightSum;
++        }
++
++        if (writeFP16) {
++            for (int c = 0; c < 3; ++c) {
++                if (rgb[c] > 65504) {
++                    rgb[c] = 65504;
++                    ++nClamped;
++                }
++            }
++        }
++
++        Point2i pOffset(p.x - pixelBounds.pMin.x, p.y - pixelBounds.pMin.y);
++        image.SetChannels(pOffset, rgbDesc, {rgb[0], rgb[1], rgb[2]});
++
++        for (int i = 0; i < nBuckets; ++i) {
++            Float c = 0;
++            if (pixel.weightSums[i] > 0) {
++                c = pixel.bucketSums[i] / pixel.weightSums[i] +
++                    splatScale * pixel.bucketSplats[i] / filterIntegral;
++                if (writeFP16 && c > 65504) {
++                    c = 65504;
++                    ++nClamped;
++                }
++            }
++            image.SetChannel(pOffset, 3 + i, c);
++        }
++
++        image.SetChannels(pOffset, albedoRgbDesc,
++                          {albedoRgb[0], albedoRgb[1], albedoRgb[2]});
++
++        Normal3f n =
++            LengthSquared(pixel.nSum) > 0 ? Normalize(pixel.nSum) : Normal3f(0, 0, 0);
++        Normal3f ns =
++            LengthSquared(pixel.nsSum) > 0 ? Normalize(pixel.nsSum) : Normal3f(0, 0, 0);
++        image.SetChannels(pOffset, pDesc, {pt.x, pt.y, pt.z});
++        image.SetChannels(pOffset, dzDesc, {std::abs(dzdx), std::abs(dzdy)});
++        image.SetChannels(pOffset, nDesc, {n.x, n.y, n.z});
++        image.SetChannels(pOffset, nsDesc, {ns.x, ns.y, ns.z});
++        image.SetChannels(pOffset, uvDesc, {uv[0], uv[1]});
++        image.SetChannels(
++            pOffset, varianceDesc,
++            {pixel.rgbVariance[0].Variance(), pixel.rgbVariance[1].Variance(),
++             pixel.rgbVariance[2].Variance()});
++        image.SetChannels(pOffset, relVarianceDesc,
++                          {pixel.rgbVariance[0].RelativeVariance(),
++                           pixel.rgbVariance[1].RelativeVariance(),
++                           pixel.rgbVariance[2].RelativeVariance()});
++    });
++
++    if (nClamped.load() > 0)
++        Warning("%d pixel values clamped to maximum fp16 value.", nClamped.load());
++
++    metadata->pixelBounds = pixelBounds;
++    metadata->fullResolution = fullResolution;
++    metadata->colorSpace = colorSpace;
++    metadata->strings["spectralLayoutVersion"] = "1.0";
++    metadata->strings["emissiveUnits"] = "W.m^-2.sr^-1";
++
++    return image;
++}
++
++std::string SpectralGBufferFilm::ToString() const {
++    return StringPrintf(
++        "[ SpectralGBufferFilm %s outputFromRender: %s applyInverse: %s "
++        "lambdaMin: %f lambdaMax: %f nBuckets: %d writeFP16: %s "
++        "writeZarr: %s zarrFilename: %s maxComponentValue: %f ]",
++        BaseToString(), outputFromRender, applyInverse, lambdaMin, lambdaMax,
++        nBuckets, writeFP16, writeZarr, zarrFilename, maxComponentValue);
++}
++
++SpectralGBufferFilm *SpectralGBufferFilm::Create(
++    const ParameterDictionary &parameters, Float exposureTime,
++    const CameraTransform &cameraTransform, Filter filter,
++    const RGBColorSpace *colorSpace, const FileLoc *loc, Allocator alloc) {
++    Float maxComponentValue = parameters.GetOneFloat("maxcomponentvalue", Infinity);
++    bool writeFP16 = parameters.GetOneBool("savefp16", true);
++    bool writeZarr = parameters.GetOneBool("writezarr", false);
++    std::string zarrFilename = parameters.GetOneString("zarrfilename", "");
++
++    PixelSensor *sensor =
++        PixelSensor::Create(parameters, colorSpace, exposureTime, loc, alloc);
++    FilmBaseParameters filmBaseParameters(parameters, filter, sensor, loc);
++    if (!zarrFilename.empty())
++        writeZarr = true;
++    if (writeZarr && zarrFilename.empty())
++        zarrFilename = RemoveExtension(filmBaseParameters.filename) + ".zarr";
++
++    if (!HasExtension(filmBaseParameters.filename, "exr")) {
++        ErrorExit(loc,
++                  "%s: EXR is the only output format supported by the "
++                  "SpectralGBufferFilm.",
++                  filmBaseParameters.filename);
++    }
++    if (writeZarr && !HasExtension(zarrFilename, "zarr")) {
++        ErrorExit(loc, "%s: native Zarr output paths must end in .zarr.",
++                  zarrFilename);
++    }
++
++    std::string coordinateSystem = parameters.GetOneString("coordinatesystem", "camera");
++    AnimatedTransform outputFromRender;
++    bool applyInverse = false;
++    if (coordinateSystem == "camera") {
++        outputFromRender = cameraTransform.RenderFromCamera();
++        applyInverse = true;
++    } else if (coordinateSystem == "world")
++        outputFromRender = AnimatedTransform(cameraTransform.WorldFromRender());
++    else
++        ErrorExit(loc,
++                  "%s: unknown coordinate system for SpectralGBufferFilm. "
++                  "(Expecting \"camera\" or \"world\".)",
++                  coordinateSystem);
++
++    int nBuckets = parameters.GetOneInt("nbuckets", 16);
++    Float lambdaMin = parameters.GetOneFloat("lambdamin", Lambda_min);
++    Float lambdaMax = parameters.GetOneFloat("lambdamax", Lambda_max);
++    if (lambdaMin < Lambda_min || lambdaMax > Lambda_max)
++        ErrorExit("Unfortunately pbrt must be recompiled to render wavelengths "
++                  "beyond the [%f,%f] range ([%f,%f] was specified). Please "
++                  "update Lambda_min and/or Lambda_max as necessary in "
++                  "src/pbrt/util/spectrum.h and recompile.",
++                  Lambda_min, Lambda_max, lambdaMin, lambdaMax);
++
++    return alloc.new_object<SpectralGBufferFilm>(
++        filmBaseParameters, outputFromRender, applyInverse, lambdaMin, lambdaMax,
++        nBuckets, colorSpace, maxComponentValue, writeFP16, writeZarr,
++        zarrFilename, alloc);
+ }
+ 
+ Film Film::Create(const std::string &name, const ParameterDictionary &parameters,
+@@ -1077,6 +1430,9 @@ Film Film::Create(const std::string &name, const ParameterDictionary &parameters
+     else if (name == "spectral")
+         film = SpectralFilm::Create(parameters, exposureTime, filter,
+                                     parameters.ColorSpace(), loc, alloc);
++    else if (name == "spectralgbuffer")
++        film = SpectralGBufferFilm::Create(parameters, exposureTime, cameraTransform,
++                                           filter, parameters.ColorSpace(), loc, alloc);
+     else
+         ErrorExit(loc, "%s: film type unknown.", name);
+ 
+diff --git a/src/pbrt/film.h b/src/pbrt/film.h
+index 1476ccb..a3fc3a9 100644
+--- a/src/pbrt/film.h
++++ b/src/pbrt/film.h
+@@ -459,7 +459,8 @@ class SpectralFilm : public FilmBase {
+ 
+     SpectralFilm(FilmBaseParameters p, Float lambdaMin, Float lambdaMax, int nBuckets,
+                  const RGBColorSpace *colorSpace, Float maxComponentValue = Infinity,
+-                 bool writeFP16 = true, Allocator alloc = {});
++                 bool writeFP16 = true, bool writeZarr = false,
++                 std::string zarrFilename = "", Allocator alloc = {});
+ 
+     static SpectralFilm *Create(const ParameterDictionary &parameters, Float exposureTime,
+                                 Filter filter, const RGBColorSpace *colorSpace,
+@@ -522,11 +523,187 @@ class SpectralFilm : public FilmBase {
+     int nBuckets;
+     Float maxComponentValue;
+     bool writeFP16;
++    bool writeZarr;
++    std::string zarrFilename;
+     Float filterIntegral;
+     Array2D<Pixel> pixels;
+     SquareMatrix<3> outputRGBFromSensorRGB;
+ };
+ 
++// SpectralGBufferFilm Definition
++class SpectralGBufferFilm : public FilmBase {
++  public:
++    SpectralGBufferFilm(FilmBaseParameters p, const AnimatedTransform &outputFromRender,
++                        bool applyInverse, Float lambdaMin, Float lambdaMax,
++                        int nBuckets, const RGBColorSpace *colorSpace,
++                        Float maxComponentValue = Infinity, bool writeFP16 = true,
++                        bool writeZarr = false, std::string zarrFilename = "",
++                        Allocator alloc = {});
++
++    static SpectralGBufferFilm *Create(const ParameterDictionary &parameters,
++                                       Float exposureTime,
++                                       const CameraTransform &cameraTransform,
++                                       Filter filter,
++                                       const RGBColorSpace *colorSpace,
++                                       const FileLoc *loc, Allocator alloc);
++
++    PBRT_CPU_GPU
++    bool UsesVisibleSurface() const { return true; }
++
++    PBRT_CPU_GPU
++    SampledWavelengths SampleWavelengths(Float u) const {
++        return SampledWavelengths::SampleUniform(u, lambdaMin, lambdaMax);
++    }
++
++    PBRT_CPU_GPU
++    void AddSample(Point2i pFilm, SampledSpectrum L, const SampledWavelengths &lambda,
++                   const VisibleSurface *visibleSurface, Float weight) {
++        RGB rgb = sensor->ToSensorRGB(L, lambda);
++        Float m = std::max({rgb.r, rgb.g, rgb.b});
++        if (m > maxComponentValue)
++            rgb *= maxComponentValue / m;
++
++        Pixel &pixel = pixels[pFilm];
++        if (visibleSurface && *visibleSurface) {
++            pixel.gBufferWeightSum += weight;
++            for (int c = 0; c < 3; ++c)
++                pixel.rgbVariance[c].Add(rgb[c]);
++
++            if (applyInverse) {
++                pixel.pSum +=
++                    weight *
++                    outputFromRender.ApplyInverse(visibleSurface->p, visibleSurface->time);
++                pixel.nSum +=
++                    weight *
++                    outputFromRender.ApplyInverse(visibleSurface->n, visibleSurface->time);
++                pixel.nsSum +=
++                    weight *
++                    outputFromRender.ApplyInverse(visibleSurface->ns, visibleSurface->time);
++                pixel.dzdxSum +=
++                    weight *
++                    outputFromRender.ApplyInverse(visibleSurface->dpdx,
++                                                  visibleSurface->time)
++                        .z;
++                pixel.dzdySum +=
++                    weight *
++                    outputFromRender.ApplyInverse(visibleSurface->dpdy,
++                                                  visibleSurface->time)
++                        .z;
++            } else {
++                pixel.pSum += weight * outputFromRender(visibleSurface->p,
++                                                        visibleSurface->time);
++                pixel.nSum += weight * outputFromRender(visibleSurface->n,
++                                                        visibleSurface->time);
++                pixel.nsSum += weight * outputFromRender(visibleSurface->ns,
++                                                         visibleSurface->time);
++                pixel.dzdxSum +=
++                    weight * outputFromRender(visibleSurface->dpdx,
++                                              visibleSurface->time)
++                                 .z;
++                pixel.dzdySum +=
++                    weight * outputFromRender(visibleSurface->dpdy,
++                                              visibleSurface->time)
++                                 .z;
++            }
++            pixel.uvSum += weight * visibleSurface->uv;
++
++            SampledSpectrum albedo =
++                visibleSurface->albedo * colorSpace->illuminant.Sample(lambda);
++            RGB albedoRGB = albedo.ToRGB(lambda, *colorSpace);
++            for (int c = 0; c < 3; ++c)
++                pixel.rgbAlbedoSum[c] += weight * albedoRGB[c];
++        }
++
++        for (int c = 0; c < 3; ++c)
++            pixel.rgbSum[c] += weight * rgb[c];
++        pixel.rgbWeightSum += weight;
++
++        Float lm = L.MaxComponentValue();
++        if (lm > maxComponentValue)
++            L *= maxComponentValue / lm;
++        L *= weight * CIE_Y_integral;
++        for (int i = 0; i < NSpectrumSamples; ++i) {
++            int b = LambdaToBucket(lambda[i]);
++            pixel.bucketSums[b] += L[i];
++            pixel.weightSums[b] += weight;
++        }
++    }
++
++    PBRT_CPU_GPU
++    void AddSplat(Point2f p, SampledSpectrum v, const SampledWavelengths &lambda);
++
++    PBRT_CPU_GPU
++    RGB GetPixelRGB(Point2i p, Float splatScale = 1) const;
++
++    PBRT_CPU_GPU
++    RGB ToOutputRGB(SampledSpectrum L, const SampledWavelengths &lambda) const {
++        RGB cameraRGB = sensor->ToSensorRGB(L, lambda);
++        return outputRGBFromSensorRGB * cameraRGB;
++    }
++
++    void WriteImage(ImageMetadata metadata, Float splatScale = 1);
++    Image GetImage(ImageMetadata *metadata, Float splatScale = 1);
++
++    std::string ToString() const;
++
++    PBRT_CPU_GPU
++    void ResetPixel(Point2i p) {
++        Pixel &pix = pixels[p];
++        pix.rgbSum[0] = pix.rgbSum[1] = pix.rgbSum[2] = 0.;
++        pix.rgbWeightSum = 0.;
++        pix.gBufferWeightSum = 0.;
++        pix.rgbSplat[0] = pix.rgbSplat[1] = pix.rgbSplat[2] = 0.;
++        pix.pSum = Point3f(0, 0, 0);
++        pix.dzdxSum = 0;
++        pix.dzdySum = 0;
++        pix.nSum = Normal3f(0, 0, 0);
++        pix.nsSum = Normal3f(0, 0, 0);
++        pix.uvSum = Point2f(0, 0);
++        pix.rgbAlbedoSum[0] = pix.rgbAlbedoSum[1] = pix.rgbAlbedoSum[2] = 0.;
++        for (int c = 0; c < 3; ++c)
++            pix.rgbVariance[c] = VarianceEstimator<Float>();
++        memset(pix.bucketSums, 0, nBuckets * sizeof(double));
++        memset(pix.weightSums, 0, nBuckets * sizeof(double));
++        memset(pix.bucketSplats, 0, nBuckets * sizeof(AtomicDouble));
++    }
++
++  private:
++    PBRT_CPU_GPU
++    int LambdaToBucket(Float lambda) const {
++        DCHECK_RARE(1e6f, lambda < lambdaMin || lambda > lambdaMax);
++        int bucket = nBuckets * (lambda - lambdaMin) / (lambdaMax - lambdaMin);
++        return Clamp(bucket, 0, nBuckets - 1);
++    }
++
++    struct Pixel {
++        Pixel() = default;
++        double rgbSum[3] = {0., 0., 0.};
++        double rgbWeightSum = 0., gBufferWeightSum = 0.;
++        AtomicDouble rgbSplat[3];
++        Point3f pSum;
++        Float dzdxSum = 0, dzdySum = 0;
++        Normal3f nSum, nsSum;
++        Point2f uvSum;
++        double rgbAlbedoSum[3] = {0., 0., 0.};
++        VarianceEstimator<Float> rgbVariance[3];
++        double *bucketSums, *weightSums;
++        AtomicDouble *bucketSplats;
++    };
++
++    AnimatedTransform outputFromRender;
++    bool applyInverse;
++    Array2D<Pixel> pixels;
++    const RGBColorSpace *colorSpace;
++    Float lambdaMin, lambdaMax;
++    int nBuckets;
++    Float maxComponentValue;
++    bool writeFP16;
++    bool writeZarr;
++    std::string zarrFilename;
++    Float filterIntegral;
++    SquareMatrix<3> outputRGBFromSensorRGB;
++};
++
+ PBRT_CPU_GPU
+ inline SampledWavelengths Film::SampleWavelengths(Float u) const {
+     auto sample = [&](auto ptr) { return ptr->SampleWavelengths(u); };
+diff --git a/src/pbrt/util/spectrum.h b/src/pbrt/util/spectrum.h
+index 660523b..347c5fb 100644
+--- a/src/pbrt/util/spectrum.h
++++ b/src/pbrt/util/spectrum.h
+@@ -33,7 +33,12 @@ namespace pbrt {
+ // Spectrum Constants
+ constexpr Float Lambda_min = 360, Lambda_max = 830;
+ 
+-static constexpr int NSpectrumSamples = 4;
++#ifndef PBRT_NSPECTRUMSAMPLES
++#define PBRT_NSPECTRUMSAMPLES 4
++#endif
++
++static_assert(PBRT_NSPECTRUMSAMPLES > 0, "PBRT_NSPECTRUMSAMPLES must be positive");
++static constexpr int NSpectrumSamples = PBRT_NSPECTRUMSAMPLES;
+ 
+ static constexpr Float CIE_Y_integral = 106.856895;
+ 

@@ -1,0 +1,25 @@
+ColorSpace "srgb"
+Sampler "sobol" "integer pixelsamples" [512] "integer seed" [202]
+Integrator "volpath"
+Film "spectral"
+    "string filename" "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V3_road_asphalt_dry_clear_noon/000001.exr"
+    "integer xresolution" [1280]
+    "integer yresolution" [720]
+    "integer nbuckets" [31]
+    "float lambdamin" [395]
+    "float lambdamax" [705]
+    "bool savefp16" [false]
+LookAt 0 1.5 4  0 0 0  0 1 0
+Camera "perspective" "float fov" [40]
+WorldBegin
+
+LightSource "infinite" "spectrum L" "../../assets/spectra/illuminant_am1_5_global_tilt.spd"
+
+MakeNamedMaterial "mat_asphalt_dry"
+    "string type" "diffuse"
+    "spectrum reflectance" "../../assets/spectra/mat_asphalt_dry_reflectance.spd"
+
+AttributeBegin
+  NamedMaterial "mat_asphalt_dry"
+  Shape "plymesh" "string filename" "../../assets/meshes/road_asphalt_dry/LOD0/body.ply"
+AttributeEnd

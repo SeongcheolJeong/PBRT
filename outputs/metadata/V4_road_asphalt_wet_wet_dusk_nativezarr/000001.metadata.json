@@ -1,0 +1,66 @@
+{
+  "case_id": "V4",
+  "frame_index": 1,
+  "film_type": "spectral",
+  "nbuckets": 31,
+  "lambdamin_nm": 395.0,
+  "lambdamax_nm": 705.0,
+  "bucket_centers_nm": [
+    400.0,
+    410.0,
+    420.0,
+    430.0,
+    440.0,
+    450.0,
+    460.0,
+    470.0,
+    480.0,
+    490.0,
+    500.0,
+    510.0,
+    520.0,
+    530.0,
+    540.0,
+    550.0,
+    560.0,
+    570.0,
+    580.0,
+    590.0,
+    600.0,
+    610.0,
+    620.0,
+    630.0,
+    640.0,
+    650.0,
+    660.0,
+    670.0,
+    680.0,
+    690.0,
+    700.0
+  ],
+  "integrator": "volpath",
+  "sampler": "sobol",
+  "pixelsamples": 512,
+  "seed": 203,
+  "nspectrum_samples": 4,
+  "source_manifest_paths": [
+    "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_wet.asset_manifest.json"
+  ],
+  "source_curve_paths": [
+    "canonical/spectra/illuminant_wet_dusk_mix.npz",
+    "mat_asphalt_wet_reflectance"
+  ],
+  "converted_mesh_paths": [
+    "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/road_asphalt_wet/LOD0/body.ply"
+  ],
+  "converted_spectrum_paths": [
+    "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/illuminant_wet_dusk_mix.spd",
+    "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_asphalt_wet_reflectance.spd"
+  ],
+  "scenario_id": "scenario_wet_dusk",
+  "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json",
+  "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V4_road_asphalt_wet_wet_dusk_nativezarr/000001.exr",
+  "native_zarr_output": "/Users/seongcheoljeong/Documents/PBRT/outputs/zarr-native/V4_road_asphalt_wet_wet_dusk_nativezarr.zarr",
+  "wavefront": false,
+  "notes": null
+}

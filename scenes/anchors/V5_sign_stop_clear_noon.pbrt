@@ -1,0 +1,274 @@
+ColorSpace "srgb"
+Sampler "sobol" "integer pixelsamples" [512] "integer seed" [204]
+Integrator "volpath"
+Film "spectral"
+    "string filename" "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V5_sign_stop_clear_noon/000001.exr"
+    "integer xresolution" [1280]
+    "integer yresolution" [720]
+    "integer nbuckets" [31]
+    "float lambdamin" [395]
+    "float lambdamax" [705]
+    "bool savefp16" [false]
+LookAt 2.5 1.8 5  0 1.7 0  0 1 0
+Camera "perspective" "float fov" [40]
+WorldBegin
+
+LightSource "infinite" "spectrum L" "../../assets/spectra/illuminant_am1_5_global_tilt.spd"
+
+MakeNamedMaterial "mat_asphalt_dry"
+    "string type" "diffuse"
+    "spectrum reflectance" "../../assets/spectra/mat_asphalt_dry_reflectance.spd"
+MakeNamedMaterial "mat_sign_white"
+    "string type" "diffuse"
+    "spectrum reflectance" "../../assets/spectra/mat_sign_white_reflectance.spd"
+MakeNamedMaterial "mat_sign_stop_red"
+    "string type" "diffuse"
+    "spectrum reflectance" "../../assets/spectra/mat_sign_stop_red_reflectance.spd"
+MakeNamedMaterial "mat_metal_galvanized"
+    "string type" "diffuse"
+    "spectrum reflectance" "../../assets/spectra/mat_metal_galvanized_reflectance.spd"
+
+AttributeBegin
+  NamedMaterial "mat_asphalt_dry"
+  Shape "plymesh" "string filename" "../../assets/meshes/road_asphalt_dry/LOD0/body.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/plate_base_00.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_stop_red"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_1_00.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_00.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_01.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_02.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_03.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_04.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_05.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_06.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_07.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_08.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_09.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_10.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_11.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_12.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_13.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_14.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_15.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_16.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_17.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_18.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_19.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_20.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_21.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_22.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_23.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_24.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_25.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_26.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_27.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_28.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_29.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_30.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_31.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_32.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_33.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_34.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_35.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_36.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_37.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_38.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_39.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_40.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_41.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_42.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_43.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_44.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_45.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_46.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_47.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_48.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_49.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_50.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_51.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_52.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_53.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_54.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_55.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_sign_white"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/layer_2_56.ply"
+AttributeEnd
+AttributeBegin
+  NamedMaterial "mat_metal_galvanized"
+  Shape "plymesh" "string filename" "../../assets/meshes/sign_stop/LOD0/pole.ply"
+AttributeEnd

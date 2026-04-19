@@ -1,0 +1,65 @@
+{
+  "case_id": "V3",
+  "frame_index": 1,
+  "film_type": "spectral",
+  "nbuckets": 31,
+  "lambdamin_nm": 395.0,
+  "lambdamax_nm": 705.0,
+  "bucket_centers_nm": [
+    400.0,
+    410.0,
+    420.0,
+    430.0,
+    440.0,
+    450.0,
+    460.0,
+    470.0,
+    480.0,
+    490.0,
+    500.0,
+    510.0,
+    520.0,
+    530.0,
+    540.0,
+    550.0,
+    560.0,
+    570.0,
+    580.0,
+    590.0,
+    600.0,
+    610.0,
+    620.0,
+    630.0,
+    640.0,
+    650.0,
+    660.0,
+    670.0,
+    680.0,
+    690.0,
+    700.0
+  ],
+  "integrator": "volpath",
+  "sampler": "sobol",
+  "pixelsamples": 512,
+  "seed": 202,
+  "nspectrum_samples": 8,
+  "source_manifest_paths": [
+    "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_dry.asset_manifest.json"
+  ],
+  "source_curve_paths": [
+    "canonical/spectra/illuminant_am1_5_global_tilt.npz",
+    "mat_asphalt_dry_reflectance"
+  ],
+  "converted_mesh_paths": [
+    "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/road_asphalt_dry/LOD0/body.ply"
+  ],
+  "converted_spectrum_paths": [
+    "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/illuminant_am1_5_global_tilt.spd",
+    "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_asphalt_dry_reflectance.spd"
+  ],
+  "scenario_id": "scenario_clear_noon",
+  "camera_profile_ref": "canonical/camera/camera_reference_rgb_nir_v3.camera_profile.json",
+  "output_exr": "/Users/seongcheoljeong/Documents/PBRT/outputs/exr/V3_road_asphalt_dry_clear_noon_ns8/000001.exr",
+  "wavefront": false,
+  "notes": null
+}

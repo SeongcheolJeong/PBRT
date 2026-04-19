@@ -1,0 +1,677 @@
+{
+  "generated_by": "tools/build_anchor_pipeline.py",
+  "spectralasset_root": "/Users/seongcheoljeong/Documents/SpectralAsset",
+  "mesh_exports": [
+    {
+      "asset_id": "road_asphalt_dry",
+      "source_manifest_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_dry.asset_manifest.json",
+      "source_geometry_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/geometry/usd/road_asphalt_dry.usda",
+      "source_geometry_kind": "usd_ascii",
+      "parts": [
+        {
+          "mesh_name": "body",
+          "material_id": "mat_asphalt_dry",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/road_asphalt_dry/LOD0/body.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        }
+      ]
+    },
+    {
+      "asset_id": "road_asphalt_wet",
+      "source_manifest_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/road_asphalt_wet.asset_manifest.json",
+      "source_geometry_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/geometry/usd/road_asphalt_wet.usda",
+      "source_geometry_kind": "usd_ascii",
+      "parts": [
+        {
+          "mesh_name": "body",
+          "material_id": "mat_asphalt_wet",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/road_asphalt_wet/LOD0/body.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        }
+      ]
+    },
+    {
+      "asset_id": "sign_stop",
+      "source_manifest_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/sign_stop.asset_manifest.json",
+      "source_geometry_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/geometry/usd/sign_stop.usda",
+      "source_geometry_kind": "usd_ascii",
+      "parts": [
+        {
+          "mesh_name": "plate_base_00",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/plate_base_00.ply",
+          "face_count": 28,
+          "vertex_count": 84
+        },
+        {
+          "mesh_name": "layer_1_00",
+          "material_id": "mat_sign_stop_red",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_1_00.ply",
+          "face_count": 28,
+          "vertex_count": 84
+        },
+        {
+          "mesh_name": "layer_2_00",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_00.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_01",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_01.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_02",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_02.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_03",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_03.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_04",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_04.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_05",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_05.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_06",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_06.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_07",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_07.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_08",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_08.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_09",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_09.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_10",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_10.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_11",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_11.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_12",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_12.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_13",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_13.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_14",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_14.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_15",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_15.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_16",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_16.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_17",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_17.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_18",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_18.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_19",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_19.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_20",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_20.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_21",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_21.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_22",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_22.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_23",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_23.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_24",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_24.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_25",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_25.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_26",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_26.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_27",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_27.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_28",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_28.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_29",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_29.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_30",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_30.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_31",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_31.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_32",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_32.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_33",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_33.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_34",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_34.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_35",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_35.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_36",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_36.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_37",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_37.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_38",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_38.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_39",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_39.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_40",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_40.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_41",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_41.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_42",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_42.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_43",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_43.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_44",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_44.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_45",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_45.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_46",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_46.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_47",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_47.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_48",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_48.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_49",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_49.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_50",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_50.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_51",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_51.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_52",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_52.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_53",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_53.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_54",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_54.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_55",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_55.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "layer_2_56",
+          "material_id": "mat_sign_white",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/layer_2_56.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "pole",
+          "material_id": "mat_metal_galvanized",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/sign_stop/LOD0/pole.ply",
+          "face_count": 72,
+          "vertex_count": 216
+        }
+      ]
+    },
+    {
+      "asset_id": "signal_vehicle_vertical_3_aspect",
+      "source_manifest_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/manifests/signal_vehicle_vertical_3_aspect.asset_manifest.json",
+      "source_geometry_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/geometry/usd/signal_vehicle_vertical_3_aspect.usda",
+      "source_geometry_kind": "usd_ascii",
+      "parts": [
+        {
+          "mesh_name": "housing",
+          "material_id": "mat_signal_housing",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/signal_vehicle_vertical_3_aspect/LOD0/housing.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        },
+        {
+          "mesh_name": "lens_red",
+          "material_id": "mat_signal_lens_red_off",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/signal_vehicle_vertical_3_aspect/LOD0/lens_red.ply",
+          "face_count": 96,
+          "vertex_count": 288
+        },
+        {
+          "mesh_name": "lens_yellow",
+          "material_id": "mat_signal_lens_yellow_off",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/signal_vehicle_vertical_3_aspect/LOD0/lens_yellow.ply",
+          "face_count": 96,
+          "vertex_count": 288
+        },
+        {
+          "mesh_name": "lens_green",
+          "material_id": "mat_signal_lens_green_off",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/signal_vehicle_vertical_3_aspect/LOD0/lens_green.ply",
+          "face_count": 96,
+          "vertex_count": 288
+        },
+        {
+          "mesh_name": "bracket",
+          "material_id": "mat_metal_galvanized",
+          "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/meshes/signal_vehicle_vertical_3_aspect/LOD0/bracket.ply",
+          "face_count": 12,
+          "vertex_count": 36
+        }
+      ]
+    }
+  ],
+  "spectrum_exports": [
+    {
+      "curve_id": "flat_white_reflectance",
+      "source_path": "generated",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/flat_white_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1
+    },
+    {
+      "curve_id": "flat_unit_illuminant",
+      "source_path": "generated",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/flat_unit_illuminant.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1
+    },
+    {
+      "curve_id": "narrowband_550nm_emission",
+      "source_path": "generated",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/narrowband_550nm_emission.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/illuminant_am1_5_global_tilt.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/illuminant_am1_5_global_tilt.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "illuminant_am1_5_global_tilt"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/illuminant_wet_dusk_mix.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/illuminant_wet_dusk_mix.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "illuminant_wet_dusk_mix"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/illuminant_urban_night_mix.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/illuminant_urban_night_mix.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "illuminant_urban_night_mix"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/spd_signal_red_vendor_ref.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/spd_signal_red_vendor_ref.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "spd_signal_red_vendor_ref"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_asphalt_dry_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_asphalt_dry_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_asphalt_dry_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_asphalt_wet_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_asphalt_wet_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_asphalt_wet_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_sign_white_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_sign_white_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_sign_white_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_sign_stop_red_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_sign_stop_red_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_sign_stop_red_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_metal_galvanized_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_metal_galvanized_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_metal_galvanized_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_sign_black_reflectance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_sign_black_reflectance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_sign_black_reflectance"
+    },
+    {
+      "source_path": "/Users/seongcheoljeong/Documents/SpectralAsset/canonical/spectra/mat_glass_lens_transmittance.npz",
+      "output_path": "/Users/seongcheoljeong/Documents/PBRT/assets/spectra/mat_glass_lens_transmittance.spd",
+      "start_nm": 360,
+      "end_nm": 830,
+      "step_nm": 1,
+      "curve_id": "mat_glass_lens_transmittance"
+    }
+  ],
+  "material_models": {
+    "mat_asphalt_dry": {
+      "curve_id": "mat_asphalt_dry_reflectance",
+      "material_type": "reflective",
+      "quantity_type": "reflectance",
+      "source_quality": "measured_standard"
+    },
+    "mat_asphalt_wet": {
+      "curve_id": "mat_asphalt_wet_reflectance",
+      "material_type": "wet_overlay",
+      "quantity_type": "reflectance",
+      "source_quality": "measured_derivative"
+    },
+    "mat_sign_white": {
+      "curve_id": "mat_sign_white_reflectance",
+      "material_type": "reflective",
+      "quantity_type": "reflectance",
+      "source_quality": "project_proxy"
+    },
+    "mat_sign_stop_red": {
+      "curve_id": "mat_sign_stop_red_reflectance",
+      "material_type": "reflective",
+      "quantity_type": "reflectance",
+      "source_quality": "project_proxy"
+    },
+    "mat_metal_galvanized": {
+      "curve_id": "mat_metal_galvanized_reflectance",
+      "material_type": "reflective",
+      "quantity_type": "reflectance",
+      "source_quality": "measured_standard"
+    },
+    "mat_signal_housing": {
+      "curve_id": "mat_sign_black_reflectance",
+      "material_type": "reflective",
+      "quantity_type": "reflectance",
+      "source_quality": "project_proxy"
+    },
+    "mat_signal_lens_red_off": {
+      "curve_id": "mat_glass_lens_transmittance",
+      "material_type": "transmissive",
+      "quantity_type": "transmittance",
+      "source_quality": "project_proxy"
+    },
+    "mat_signal_lens_yellow_off": {
+      "curve_id": "mat_glass_lens_transmittance",
+      "material_type": "transmissive",
+      "quantity_type": "transmittance",
+      "source_quality": "project_proxy"
+    },
+    "mat_signal_lens_green_off": {
+      "curve_id": "mat_glass_lens_transmittance",
+      "material_type": "transmissive",
+      "quantity_type": "transmittance",
+      "source_quality": "project_proxy"
+    }
+  }
+}
